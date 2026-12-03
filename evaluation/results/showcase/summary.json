@@ -1,0 +1,74 @@
+{
+  "earth_science": {
+    "title": "Earth Science (middle school)",
+    "lessons": 81,
+    "map": {
+      "frequency_only": 0.2338,
+      "sprint4": 0.2102,
+      "counting": 0.2947,
+      "subject_aware": 0.3946
+    },
+    "avg_hits_in_top10": {
+      "frequency_only": 1.8,
+      "sprint4": 1.44,
+      "counting": 2.05,
+      "subject_aware": 2.74
+    },
+    "subject_aware_vs_frequency_only": {
+      "better": 67,
+      "worse": 14,
+      "p": 1.2e-08
+    },
+    "subject_aware_vs_sprint4": {
+      "better": 68,
+      "worse": 13,
+      "p": 7.91e-10
+    },
+    "subject_aware_vs_counting": {
+      "better": 61,
+      "worse": 20,
+      "p": 3.48e-06
+    },
+    "sprint4_vs_frequency_only": {
+      "better": 26,
+      "worse": 53,
+      "p": 0.00041
+    }
+  },
+  "prob_stats": {
+    "title": "Advanced Probability & Statistics",
+    "lessons": 51,
+    "map": {
+      "frequency_only": 0.1886,
+      "sprint4": 0.2268,
+      "counting": 0.2005,
+      "subject_aware": 0.2982
+    },
+    "avg_hits_in_top10": {
+      "frequency_only": 1.2,
+      "sprint4": 1.43,
+      "counting": 1.22,
+      "subject_aware": 1.57
+    },
+    "subject_aware_vs_frequency_only": {
+      "better": 39,
+      "worse": 10,
+      "p": 2.41e-05
+    },
+    "subject_aware_vs_sprint4": {
+      "better": 30,
+      "worse": 20,
+      "p": 0.108
+    },
+    "subject_aware_vs_counting": {
+      "better": 40,
+      "worse": 9,
+      "p": 2.41e-05
+    },
+    "sprint4_vs_frequency_only": {
+      "better": 33,
+      "worse": 16,
+      "p": 0.00902
+    }
+  }
+}

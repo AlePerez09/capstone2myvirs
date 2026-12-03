@@ -235,7 +235,9 @@ PASSAGE = ("Photosynthesis happens in the cell. The cell uses water and glucose.
 
 
 def test_rank_text_end_to_end():
-    ranked = pr.rank_text(PASSAGE, lexicon=LEXICON)
+    """Sprint 4 setting (band + TextRank); the default is tested in
+    test_ranking_options.py."""
+    ranked = pr.rank_text(PASSAGE, lexicon=LEXICON, **pr.SPRINT4)
     by_head = {r["headword"]: r for r in ranked}
     assert by_head["cell"]["band"] == "HIGH"
     assert by_head["glucose"]["band"] == "MID"

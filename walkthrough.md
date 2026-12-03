@@ -18,7 +18,7 @@ PDF ──► text ──► words + word families ──► relevance (TextRank
 | 1. Read the PDF and clean the text | `pipeline.py` | pypdf text layer, ligatures, hyphenation, numbers |
 | 2. Count words and group families | `pipeline.py`, `wordfamilies.py` | spaCy tokens, lemmas, suffix/prefix rules |
 | 3. Score relevance | `pipeline.py` | TextRank, turned into a 0–1 percentile |
-| 4. Rank for teaching | `priority_ranking.py`, `word_lists.py` | frequency band + relevance |
+| 4. Rank for teaching | `priority_ranking.py`, `word_lists.py` | subject-aware ranking (default), or frequency band + relevance (`--sprint4`) |
 | 5. Hand off to Team B | `contract.py`, `schema/contract_v1.schema.json` | JSON checked against the schema |
 
 ## Setup
@@ -156,21 +156,56 @@ python3 priority_ranking.py --text-file data/samples/photosynthesis.txt --top 10
 
 `priority_ranking.py` looks each family up in the VIRS word list
 (`data/virs_words.csv`, 30,259 words, loaded by `word_lists.load_virs_csv()`)
-to get its frequency band, then combines:
+to get its band, K level and grade, then ranks the families. The default is
+**subject-aware** ranking (Sprint 5, see `ranking_default_decision.md`):
 
 ```
-priority = 0.5 × band score + 0.5 × relevance
+1. Label the text math or science from its share of digits and math symbols.
+2. count percentile = how often the family appears in this text, 0 to 1
+3. keyness = how much more this text uses the word than
+     science: everyday English (wordfreq) and other textbooks, averaged
+     math:    other textbooks only (data/reference_pile.json.gz)
+4. priority = 0.25 × count percentile + 0.75 × keyness
+```
+
+Stop words, layout words ("figure," "page," "chapter") and generic textbook
+verbs ("include," "use," "find") are dropped; number words are kept. That is
+why 55 families become 35. Ties break by count.
+
+```
+Ranked 35 word families (frequency + relevance, count in text, subject-aware (science text))
+
+rank  headword        band   relevance  priority   count
+   1  photosynthesis  HIGH        0.99     0.978       4
+   2  chloroplast     HIGH        0.97     0.919       2
+   3  plant           HIGH        0.81     0.857       5
+   4  dioxide         HIGH        0.87     0.842       2
+   5  energy          HIGH        0.72     0.779       4
+   6  eat             HIGH        0.72     0.768       3
+   7  chlorophyll     HIGH        0.88     0.734       1
+   8  oxygen          HIGH        0.72     0.732       2
+   9  pigment         HIGH        0.86     0.722       1
+  10  carbon          HIGH        0.71     0.721       2
+```
+
+Here "relevance" is the keyness score. The Sprint 4 official setting is
+still there with `--sprint4`:
+
+```
+priority = 0.5 × band score + 0.5 × TextRank relevance
 band score: HIGH 1.0, MID 0.6, LOW 0.3, not on the list 0.1
 ```
 
 Common bands score higher, following Eric's approach of teaching the most
 frequent words first. If a grade is given (`--grade G7`), words listed at
-or below that grade get +0.2, capped at 1.0. Stop words and layout words
-("figure," "page," "chapter") are dropped here, which is why 55 families
-become 37. Ties break by count.
+or below that grade get +0.2, capped at 1.0.
+
+```bash
+python3 priority_ranking.py --text-file data/samples/photosynthesis.txt --top 10 --sprint4
+```
 
 ```
-Ranked 37 word families (frequency + relevance)
+Ranked 37 word families (frequency + relevance, VIRS band)
 
 rank  headword        band   relevance  priority   count
    1  plant           HIGH        1.00     1.000       5
@@ -184,6 +219,10 @@ rank  headword        band   relevance  priority   count
    9  green           HIGH        0.74     0.872       1
   10  pigment         HIGH        0.71     0.857       1
 ```
+
+On this short passage both put the main topic words near the top, but the
+Sprint 4 setting lets general words like "small" and "green" in, and the
+default brings up "chlorophyll" instead.
 
 `--frequency-only` drops relevance and ranks by band alone. This is the
 baseline our evaluation compares against:
@@ -235,19 +274,19 @@ as a broken page on Team B's side. The start of the file:
   },
   "words": [
     {
-      "headword": "plant",
-      "forms": ["plants", "plant"],
-      "match_source": "lemma",
+      "headword": "photosynthesis",
+      "forms": ["photosynthesis"],
+      "match_source": "self",
       "pos": "NOUN",
       "band": "HIGH",
       "frequency_count": null,
       "subject": "general",
-      "grade_level": "G1",
-      "k_level": "K1",
-      "relevance": 1.0,
-      "priority": 1.0,
+      "grade_level": "G10",
+      "k_level": "K2",
+      "relevance": 0.9852941176470589,
+      "priority": 0.9779,
       "rank": 1,
-      "count": 5
+      "count": 4
     },
     ...
 ```
@@ -268,24 +307,30 @@ python3 contract.py --text-file data/biology.txt --text-id ck12-biology \
 
 Long texts are split into chunks of about 100,000 characters at paragraph
 breaks, so spaCy can handle a book of more than a million characters. CK-12
-Biology gives 179,777 counted words and 6,373 ranked families. The top 10:
+Biology gives 179,777 counted words. With the default ranking, 6,352 families
+are ranked (generic verbs are dropped). The top 10:
 
-| Rank | Word | Band | Relevance | Count |
+| Rank | Word | Band | Relevance (keyness) | Count |
 |---|---|---|---|---|
-| 1 | cell | HIGH | 1.000 | 2,004 |
-| 2 | two | HIGH | 1.000 | 1,298 |
-| 3 | one | HIGH | 1.000 | 932 |
-| 4 | include | HIGH | 0.999 | 436 |
-| 5 | plant | HIGH | 0.999 | 1,081 |
-| 6 | water | HIGH | 0.999 | 684 |
-| 7 | body | HIGH | 0.999 | 743 |
-| 8 | species | HIGH | 0.998 | 664 |
-| 9 | form | HIGH | 0.998 | 476 |
-| 10 | human | HIGH | 0.998 | 634 |
+| 1 | protist | NONE | 0.995 | 143 |
+| 2 | allele | HIGH | 0.987 | 226 |
+| 3 | invertebrate | HIGH | 0.986 | 223 |
+| 4 | fdl | NONE | 0.992 | 108 |
+| 5 | gamete | HIGH | 0.989 | 134 |
+| 6 | prokaryote | HIGH | 0.991 | 115 |
+| 7 | chordate | HIGH | 0.992 | 94 |
+| 8 | mendel | NONE | 0.987 | 125 |
+| 9 | respire | HIGH | 0.983 | 171 |
+| 10 | vertebrate | HIGH | 0.980 | 199 |
 
-This shows the weaknesses our evaluation found. Number words ("two,"
-"one") and generic verbs ("include," "form") are HIGH and connect to
-everything, so they rise to the top next to real biology words.
+With `--sprint4` the top 10 was cell, two, one, include, plant, water, body,
+species, form, human: number words ("two," "one") and generic verbs
+("include," "form") are HIGH and connect to everything, so they rose to the
+top. The default fixes that, but shows a different weakness: "fdl" comes
+from the image credit lines ("GNU-FDL 1.2") that the pipeline doesn't strip,
+and names like "Mendel" count as words. Ranking a whole book at once also
+favors terms from single chapters; the evaluation ranks one lesson at a
+time, which is how the system is meant to be used.
 
 ## Tests
 
@@ -294,15 +339,15 @@ python3 -m pytest tests -q
 ```
 
 ```
-172 passed in 17.91s
+180 passed in 17.15s
 ```
 
 | File | Tests | Covers |
 |---|---|---|
 | `tests/test_pipeline.py` | 71 | cleaning, ligatures, numbers, families, TextRank, percentiles, empty and non-English input |
 | `tests/test_priority_ranking.py` | 35 | the formula, frequency-only, stop and layout word filtering |
-| `tests/test_ranking_options.py` | 12 | in-lesson counting, generic verb and number filters, keyness, subject-aware |
-| `tests/test_contract.py` | 49 | Team B output passes the schema; bad output is rejected |
+| `tests/test_ranking_options.py` | 18 | in-lesson counting, generic verb and number filters, keyness, subject-aware, the default ranking and `--sprint4` |
+| `tests/test_contract.py` | 51 | Team B output passes the schema; bad output is rejected |
 | `tests/test_word_lists.py` | 5 | the VIRS CSV and Eric's Excel layout (mock files) |
 
 The two known bugs from Sprint 4 (relevance 0 for a one-word passage, and
@@ -325,11 +370,17 @@ The result: the combined ranking did not beat frequency-only (Biology
 0.143 vs. 0.164; Trigonometry 0.162 vs. 0.192). Details are in
 `evaluation_report.md` and `evaluation/RESULTS.md`.
 
+The Sprint 5 subject-aware ranking (now the default) was tested the same
+way on two CK-12 books never used to build it, and beat frequency-only on
+both (Earth Science 0.395 vs. 0.234, Probability & Statistics 0.298 vs.
+0.189). `RESULTS_SUMMARY.md` has every result in one place.
+
 ## Where to change things
 
 | To change | Edit |
 |---|---|
-| The 50/50 weights or band scores | `FREQUENCY_WEIGHT`, `RELEVANCE_WEIGHT`, `BAND_SCORES` in `priority_ranking.py` |
+| Which ranking is the default | `DEFAULT_RANKING` in `priority_ranking.py` |
+| The Sprint 4 50/50 weights or band scores | `FREQUENCY_WEIGHT`, `RELEVANCE_WEIGHT`, `BAND_SCORES` in `priority_ranking.py` |
 | TextRank window, damping, parts of speech | `WINDOW_SIZE`, `DAMPING`, `CANDIDATE_POS` in `pipeline.py` |
 | Turn number words off | `--no-numbers` on `pipeline.py` |
 | Use a published word family list | put it at `data/word_families.txt` or `--families-file` |

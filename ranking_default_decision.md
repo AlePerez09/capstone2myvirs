@@ -1,11 +1,13 @@
 # Proposal: make subject-aware ranking the default
 
 **MyVIRS Team A** · Proposed by Isa, Sprint 5 (card #1269). Status:
-**waiting for the team's decision** (see the bottom of this page).
+**implemented, waiting for the team's sign-off.** The follow-up work below
+is done in the pull request that adds `RESULTS_SUMMARY.md`; approving that
+pull request is the team's decision (record it at the bottom of this page).
 
 ## What we're deciding
 
-Today `priority_ranking.py` and `contract.py` use the Sprint 4 setting by
+Before this change, `priority_ranking.py` and `contract.py` used the Sprint 4 setting by
 default: 0.5 × VIRS band + 0.5 × TextRank relevance. Our own evaluation
 showed that setting does **worse** than ranking by frequency alone
 (Biology 0.143 vs 0.164, p < 0.001; see [evaluation/RESULTS.md](evaluation/RESULTS.md)).
@@ -68,7 +70,19 @@ learner does need it. The options for Eric:
 
 Whichever is chosen, `--drop-numbers` stays available.
 
-## If the team says yes, the follow-up work
+## The follow-up work (done, in the same pull request)
+
+All five steps are done: `DEFAULT_RANKING = SUBJECT_AWARE` and a `SPRINT4`
+preset (`--sprint4`) in `priority_ranking.py`; `contract.py` passes the text
+and takes `--sprint4`; tests updated and added (180 pass); both files in
+`data/contract/` regenerated; `walkthrough.md` and `limitations.md` updated.
+`rank_records()` keeps the Sprint 4 values as its argument defaults, so
+every evaluation script still reproduces its reported numbers. Number words
+are kept (option 1 below). If the team picks something else, change the
+one line `DEFAULT_RANKING = ...` in `priority_ranking.py` and regenerate
+`data/contract/`.
+
+What was planned:
 
 1. `priority_ranking.py`: make `SUBJECT_AWARE` the default in
    `rank_records()` / `rank_text()` and the command line; add the

@@ -9,40 +9,6 @@
   },
   "words": [
     {
-      "headword": "energy",
-      "forms": [
-        "energy"
-      ],
-      "match_source": "self",
-      "pos": "NOUN",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "academic",
-      "grade_level": "G2",
-      "k_level": "K1",
-      "relevance": 1.0,
-      "priority": 1.0,
-      "rank": 1,
-      "count": 8
-    },
-    {
-      "headword": "light",
-      "forms": [
-        "light"
-      ],
-      "match_source": "self",
-      "pos": "ADJ",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "general",
-      "grade_level": "G1",
-      "k_level": "K1",
-      "relevance": 0.9773,
-      "priority": 0.9887,
-      "rank": 2,
-      "count": 5
-    },
-    {
       "headword": "glucose",
       "forms": [
         "glucose"
@@ -54,10 +20,44 @@
       "subject": "general",
       "grade_level": "G6",
       "k_level": "K2",
-      "relevance": 0.9545,
-      "priority": 0.9772,
-      "rank": 3,
+      "relevance": 0.9456521739130435,
+      "priority": 0.9375,
+      "rank": 1,
       "count": 4
+    },
+    {
+      "headword": "respiration",
+      "forms": [
+        "respiration"
+      ],
+      "match_source": "self",
+      "pos": "NOUN",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "stem",
+      "grade_level": null,
+      "k_level": "K1",
+      "relevance": 0.9565217391304348,
+      "priority": 0.9293,
+      "rank": 2,
+      "count": 3
+    },
+    {
+      "headword": "photosynthesis",
+      "forms": [
+        "photosynthesis"
+      ],
+      "match_source": "self",
+      "pos": "NOUN",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "general",
+      "grade_level": "G10",
+      "k_level": "K2",
+      "relevance": 0.9239130434782609,
+      "priority": 0.9049,
+      "rank": 3,
+      "count": 3
     },
     {
       "headword": "chemical",
@@ -71,10 +71,129 @@
       "subject": "stem",
       "grade_level": null,
       "k_level": "K1",
-      "relevance": 0.9318,
-      "priority": 0.9659,
+      "relevance": 0.8369565217391304,
+      "priority": 0.8723,
       "rank": 4,
       "count": 6
+    },
+    {
+      "headword": "cellular",
+      "forms": [
+        "cellular"
+      ],
+      "match_source": "self",
+      "pos": "PROPN",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "general",
+      "grade_level": null,
+      "k_level": "K1",
+      "relevance": 0.8586956521739131,
+      "priority": 0.856,
+      "rank": 5,
+      "count": 3
+    },
+    {
+      "headword": "energy",
+      "forms": [
+        "energy"
+      ],
+      "match_source": "self",
+      "pos": "NOUN",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "academic",
+      "grade_level": "G2",
+      "k_level": "K1",
+      "relevance": 0.782608695652174,
+      "priority": 0.837,
+      "rank": 6,
+      "count": 8
+    },
+    {
+      "headword": "atp",
+      "forms": [
+        "atp"
+      ],
+      "match_source": "self",
+      "pos": "PROPN",
+      "band": "NONE",
+      "frequency_count": null,
+      "subject": "general",
+      "grade_level": null,
+      "k_level": null,
+      "relevance": 0.8586956521739131,
+      "priority": 0.8261,
+      "rank": 7,
+      "count": 2
+    },
+    {
+      "headword": "oxygen",
+      "forms": [
+        "oxygen"
+      ],
+      "match_source": "self",
+      "pos": "NOUN",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "stem",
+      "grade_level": "G4",
+      "k_level": "K1",
+      "relevance": 0.7934782608695652,
+      "priority": 0.8234,
+      "rank": 8,
+      "count": 4
+    },
+    {
+      "headword": "light",
+      "forms": [
+        "light"
+      ],
+      "match_source": "self",
+      "pos": "ADJ",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "general",
+      "grade_level": "G1",
+      "k_level": "K1",
+      "relevance": 0.6847826086956522,
+      "priority": 0.7527,
+      "rank": 9,
+      "count": 5
+    },
+    {
+      "headword": "autotrophs",
+      "forms": [
+        "autotrophs"
+      ],
+      "match_source": "self",
+      "pos": "NOUN",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "general",
+      "grade_level": null,
+      "k_level": "K3",
+      "relevance": 0.8586956521739131,
+      "priority": 0.7228,
+      "rank": 10,
+      "count": 1
+    },
+    {
+      "headword": "atmosphere",
+      "forms": [
+        "atmosphere"
+      ],
+      "match_source": "self",
+      "pos": "NOUN",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "stem",
+      "grade_level": "G5",
+      "k_level": "K1",
+      "relevance": 0.6847826086956521,
+      "priority": 0.6957,
+      "rank": 11,
+      "count": 2
     },
     {
       "headword": "release",
@@ -90,145 +209,60 @@
       "subject": "academic",
       "grade_level": "G7",
       "k_level": "K1",
-      "relevance": 0.9091,
-      "priority": 0.9546,
-      "rank": 5,
+      "relevance": 0.6086956521739131,
+      "priority": 0.6848,
+      "rank": 12,
       "count": 4
     },
     {
-      "headword": "oxygen",
+      "headword": "photosynthetic",
       "forms": [
-        "oxygen"
+        "photosynthetic"
       ],
       "match_source": "self",
-      "pos": "NOUN",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "stem",
-      "grade_level": "G4",
-      "k_level": "K1",
-      "relevance": 0.8864,
-      "priority": 0.9432,
-      "rank": 6,
-      "count": 4
-    },
-    {
-      "headword": "produce",
-      "forms": [
-        "produce"
-      ],
-      "match_source": "self",
-      "pos": "VERB",
+      "pos": "ADJ",
       "band": "HIGH",
       "frequency_count": null,
       "subject": "general",
-      "grade_level": "G1",
-      "k_level": "K1",
-      "relevance": 0.8409,
-      "priority": 0.9204,
-      "rank": 7,
-      "count": 2
-    },
-    {
-      "headword": "photosynthesis",
-      "forms": [
-        "photosynthesis"
-      ],
-      "match_source": "self",
-      "pos": "NOUN",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "general",
-      "grade_level": "G10",
-      "k_level": "K2",
-      "relevance": 0.8182,
-      "priority": 0.9091,
-      "rank": 8,
-      "count": 3
-    },
-    {
-      "headword": "respiration",
-      "forms": [
-        "respiration"
-      ],
-      "match_source": "self",
-      "pos": "NOUN",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "stem",
       "grade_level": null,
-      "k_level": "K1",
-      "relevance": 0.7955,
-      "priority": 0.8978,
-      "rank": 9,
-      "count": 3
-    },
-    {
-      "headword": "carbon",
-      "forms": [
-        "carbon"
-      ],
-      "match_source": "self",
-      "pos": "NOUN",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "stem",
-      "grade_level": "G7",
-      "k_level": "K1",
-      "relevance": 0.7727,
-      "priority": 0.8863,
-      "rank": 10,
+      "k_level": "K2",
+      "relevance": 0.7826086956521738,
+      "priority": 0.6658,
+      "rank": 13,
       "count": 1
     },
     {
-      "headword": "reaction",
+      "headword": "sum",
       "forms": [
-        "reactions"
+        "summed"
       ],
       "match_source": "lemma",
-      "pos": "NOUN",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "academic",
-      "grade_level": null,
-      "k_level": "K1",
-      "relevance": 0.75,
-      "priority": 0.875,
-      "rank": 11,
-      "count": 2
-    },
-    {
-      "headword": "absorb",
-      "forms": [
-        "absorb"
-      ],
-      "match_source": "self",
       "pos": "VERB",
       "band": "HIGH",
       "frequency_count": null,
       "subject": "stem",
-      "grade_level": "G6",
-      "k_level": "K2",
-      "relevance": 0.7273,
-      "priority": 0.8637,
-      "rank": 12,
-      "count": 1
+      "grade_level": "G3",
+      "k_level": "K1",
+      "relevance": 0.6304347826086956,
+      "priority": 0.6549,
+      "rank": 14,
+      "count": 2
     },
     {
-      "headword": "sun",
+      "headword": "starch",
       "forms": [
-        "sun"
+        "starch"
       ],
       "match_source": "self",
       "pos": "NOUN",
       "band": "HIGH",
       "frequency_count": null,
       "subject": "general",
-      "grade_level": "K",
-      "k_level": "K1",
-      "relevance": 0.7045,
-      "priority": 0.8522,
-      "rank": 13,
+      "grade_level": "G12",
+      "k_level": "K3",
+      "relevance": 0.7608695652173914,
+      "priority": 0.6495,
+      "rank": 15,
       "count": 1
     },
     {
@@ -244,44 +278,10 @@
       "subject": "general",
       "grade_level": "G5",
       "k_level": "K1",
-      "relevance": 0.6818,
-      "priority": 0.8409,
-      "rank": 14,
-      "count": 2
-    },
-    {
-      "headword": "important",
-      "forms": [
-        "important"
-      ],
-      "match_source": "self",
-      "pos": "ADJ",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "general",
-      "grade_level": null,
-      "k_level": "K1",
-      "relevance": 0.6591,
-      "priority": 0.8296,
-      "rank": 15,
-      "count": 1
-    },
-    {
-      "headword": "dioxide",
-      "forms": [
-        "dioxide"
-      ],
-      "match_source": "self",
-      "pos": "NOUN",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "stem",
-      "grade_level": "G5",
-      "k_level": "K1",
-      "relevance": 0.6364,
-      "priority": 0.8182,
+      "relevance": 0.6195652173913044,
+      "priority": 0.6467,
       "rank": 16,
-      "count": 1
+      "count": 2
     },
     {
       "headword": "involve",
@@ -295,9 +295,43 @@
       "subject": "academic",
       "grade_level": "G2",
       "k_level": "K1",
-      "relevance": 0.6136,
-      "priority": 0.8068,
+      "relevance": 0.6195652173913044,
+      "priority": 0.6467,
       "rank": 17,
+      "count": 2
+    },
+    {
+      "headword": "equation",
+      "forms": [
+        "equation"
+      ],
+      "match_source": "self",
+      "pos": "NOUN",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "stem",
+      "grade_level": null,
+      "k_level": "K1",
+      "relevance": 0.5543478260869565,
+      "priority": 0.5978,
+      "rank": 18,
+      "count": 2
+    },
+    {
+      "headword": "reaction",
+      "forms": [
+        "reactions"
+      ],
+      "match_source": "lemma",
+      "pos": "NOUN",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "academic",
+      "grade_level": null,
+      "k_level": "K1",
+      "relevance": 0.5434782608695652,
+      "priority": 0.5897,
+      "rank": 19,
       "count": 2
     },
     {
@@ -312,60 +346,9 @@
       "subject": "general",
       "grade_level": null,
       "k_level": "K2",
-      "relevance": 0.5909,
-      "priority": 0.7954,
-      "rank": 18,
-      "count": 1
-    },
-    {
-      "headword": "capture",
-      "forms": [
-        "capture"
-      ],
-      "match_source": "self",
-      "pos": "VERB",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "general",
-      "grade_level": "G5",
-      "k_level": "K2",
-      "relevance": 0.5682,
-      "priority": 0.7841,
-      "rank": 19,
-      "count": 1
-    },
-    {
-      "headword": "sum",
-      "forms": [
-        "summed"
-      ],
-      "match_source": "lemma",
-      "pos": "VERB",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "stem",
-      "grade_level": "G3",
-      "k_level": "K1",
-      "relevance": 0.5455,
-      "priority": 0.7728,
+      "relevance": 0.6739130434782609,
+      "priority": 0.5842,
       "rank": 20,
-      "count": 2
-    },
-    {
-      "headword": "heat",
-      "forms": [
-        "heat"
-      ],
-      "match_source": "self",
-      "pos": "NOUN",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "general",
-      "grade_level": "G2",
-      "k_level": "K1",
-      "relevance": 0.5114,
-      "priority": 0.7557,
-      "rank": 21,
       "count": 1
     },
     {
@@ -380,151 +363,49 @@
       "subject": "general",
       "grade_level": null,
       "k_level": "K2",
-      "relevance": 0.5114,
-      "priority": 0.7557,
+      "relevance": 0.6304347826086956,
+      "priority": 0.5516,
+      "rank": 21,
+      "count": 1
+    },
+    {
+      "headword": "absorb",
+      "forms": [
+        "absorb"
+      ],
+      "match_source": "self",
+      "pos": "VERB",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "stem",
+      "grade_level": "G6",
+      "k_level": "K2",
+      "relevance": 0.592391304347826,
+      "priority": 0.5231,
       "rank": 22,
       "count": 1
     },
     {
-      "headword": "starch",
+      "headword": "capture",
       "forms": [
-        "starch"
+        "capture"
       ],
       "match_source": "self",
-      "pos": "NOUN",
+      "pos": "VERB",
       "band": "HIGH",
       "frequency_count": null,
       "subject": "general",
-      "grade_level": "G12",
-      "k_level": "K3",
-      "relevance": 0.4773,
-      "priority": 0.7387,
+      "grade_level": "G5",
+      "k_level": "K2",
+      "relevance": 0.5760869565217391,
+      "priority": 0.5109,
       "rank": 23,
       "count": 1
     },
     {
-      "headword": "life",
+      "headword": "dioxide",
       "forms": [
-        "life"
-      ],
-      "match_source": "self",
-      "pos": "NOUN",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "general",
-      "grade_level": "G1",
-      "k_level": "K1",
-      "relevance": 0.4545,
-      "priority": 0.7272,
-      "rank": 24,
-      "count": 1
-    },
-    {
-      "headword": "consider",
-      "forms": [
-        "considered"
-      ],
-      "match_source": "lemma",
-      "pos": "VERB",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "general",
-      "grade_level": "G2",
-      "k_level": "K1",
-      "relevance": 0.4318,
-      "priority": 0.7159,
-      "rank": 25,
-      "count": 1
-    },
-    {
-      "headword": "water",
-      "forms": [
-        "water"
-      ],
-      "match_source": "self",
-      "pos": "NOUN",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "general",
-      "grade_level": "K",
-      "k_level": "K1",
-      "relevance": 0.4091,
-      "priority": 0.7046,
-      "rank": 26,
-      "count": 1
-    },
-    {
-      "headword": "combine",
-      "forms": [
-        "combine"
-      ],
-      "match_source": "self",
-      "pos": "VERB",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "general",
-      "grade_level": "G2",
-      "k_level": "K1",
-      "relevance": 0.3864,
-      "priority": 0.6932,
-      "rank": 27,
-      "count": 1
-    },
-    {
-      "headword": "autotrophs",
-      "forms": [
-        "autotrophs"
-      ],
-      "match_source": "self",
-      "pos": "NOUN",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "general",
-      "grade_level": null,
-      "k_level": "K3",
-      "relevance": 0.3636,
-      "priority": 0.6818,
-      "rank": 28,
-      "count": 1
-    },
-    {
-      "headword": "small",
-      "forms": [
-        "small"
-      ],
-      "match_source": "self",
-      "pos": "ADJ",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "general",
-      "grade_level": "G1",
-      "k_level": "K1",
-      "relevance": 0.3409,
-      "priority": 0.6704,
-      "rank": 29,
-      "count": 1
-    },
-    {
-      "headword": "form",
-      "forms": [
-        "form"
-      ],
-      "match_source": "self",
-      "pos": "VERB",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "general",
-      "grade_level": "K",
-      "k_level": "K1",
-      "relevance": 0.3182,
-      "priority": 0.6591,
-      "rank": 30,
-      "count": 1
-    },
-    {
-      "headword": "atmosphere",
-      "forms": [
-        "atmosphere"
+        "dioxide"
       ],
       "match_source": "self",
       "pos": "NOUN",
@@ -533,299 +414,9 @@
       "subject": "stem",
       "grade_level": "G5",
       "k_level": "K1",
-      "relevance": 0.2955,
-      "priority": 0.6478,
-      "rank": 31,
-      "count": 2
-    },
-    {
-      "headword": "type",
-      "forms": [
-        "types"
-      ],
-      "match_source": "lemma",
-      "pos": "NOUN",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "general",
-      "grade_level": "G1",
-      "k_level": "K1",
-      "relevance": 0.2727,
-      "priority": 0.6363,
-      "rank": 32,
-      "count": 1
-    },
-    {
-      "headword": "equation",
-      "forms": [
-        "equation"
-      ],
-      "match_source": "self",
-      "pos": "NOUN",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "stem",
-      "grade_level": null,
-      "k_level": "K1",
-      "relevance": 0.25,
-      "priority": 0.625,
-      "rank": 33,
-      "count": 2
-    },
-    {
-      "headword": "process",
-      "forms": [
-        "process"
-      ],
-      "match_source": "self",
-      "pos": "NOUN",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "academic",
-      "grade_level": "G7",
-      "k_level": "K1",
-      "relevance": 0.2273,
-      "priority": 0.6137,
-      "rank": 34,
-      "count": 1
-    },
-    {
-      "headword": "waste",
-      "forms": [
-        "waste"
-      ],
-      "match_source": "self",
-      "pos": "NOUN",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "general",
-      "grade_level": "G1",
-      "k_level": "K1",
-      "relevance": 0.2045,
-      "priority": 0.6022,
-      "rank": 35,
-      "count": 1
-    },
-    {
-      "headword": "environment",
-      "forms": [
-        "environment"
-      ],
-      "match_source": "self",
-      "pos": "NOUN",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "stem",
-      "grade_level": "G1",
-      "k_level": "K1",
-      "relevance": 0.1818,
-      "priority": 0.5909,
-      "rank": 36,
-      "count": 1
-    },
-    {
-      "headword": "use",
-      "forms": [
-        "using",
-        "uses"
-      ],
-      "match_source": "lemma",
-      "pos": "VERB",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "general",
-      "grade_level": "K",
-      "k_level": "K1",
-      "relevance": 0.1477,
-      "priority": 0.5738,
-      "rank": 37,
-      "count": 2
-    },
-    {
-      "headword": "molecule",
-      "forms": [
-        "molecules"
-      ],
-      "match_source": "lemma",
-      "pos": "NOUN",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "stem",
-      "grade_level": "G4",
-      "k_level": "K1",
-      "relevance": 0.1477,
-      "priority": 0.5738,
-      "rank": 38,
-      "count": 1
-    },
-    {
-      "headword": "store",
-      "forms": [
-        "store"
-      ],
-      "match_source": "self",
-      "pos": "VERB",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "general",
-      "grade_level": "G1",
-      "k_level": "K1",
-      "relevance": 0.1136,
-      "priority": 0.5568,
-      "rank": 39,
-      "count": 1
-    },
-    {
-      "headword": "photosynthetic",
-      "forms": [
-        "photosynthetic"
-      ],
-      "match_source": "self",
-      "pos": "ADJ",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "general",
-      "grade_level": null,
-      "k_level": "K2",
-      "relevance": 0.0909,
-      "priority": 0.5454,
-      "rank": 40,
-      "count": 1
-    },
-    {
-      "headword": "step",
-      "forms": [
-        "steps"
-      ],
-      "match_source": "lemma",
-      "pos": "NOUN",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "general",
-      "grade_level": "G1",
-      "k_level": "K1",
-      "relevance": 0.0682,
-      "priority": 0.5341,
-      "rank": 41,
-      "count": 1
-    },
-    {
-      "headword": "change",
-      "forms": [
-        "changes"
-      ],
-      "match_source": "lemma",
-      "pos": "VERB",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "general",
-      "grade_level": "K",
-      "k_level": "K1",
-      "relevance": 0.0455,
-      "priority": 0.5228,
-      "rank": 42,
-      "count": 1
-    },
-    {
-      "headword": "product",
-      "forms": [
-        "product"
-      ],
-      "match_source": "self",
-      "pos": "NOUN",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "general",
-      "grade_level": null,
-      "k_level": "K1",
-      "relevance": 0.0227,
-      "priority": 0.5113,
-      "rank": 43,
-      "count": 1
-    },
-    {
-      "headword": "cellular",
-      "forms": [
-        "cellular"
-      ],
-      "match_source": "self",
-      "pos": "PROPN",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "general",
-      "grade_level": null,
-      "k_level": "K1",
-      "relevance": 0.0,
-      "priority": 0.5,
-      "rank": 44,
-      "count": 3
-    },
-    {
-      "headword": "actually",
-      "forms": [
-        "actually"
-      ],
-      "match_source": "self",
-      "pos": "ADV",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "general",
-      "grade_level": null,
-      "k_level": "K1",
-      "relevance": 0.0,
-      "priority": 0.5,
-      "rank": 45,
-      "count": 1
-    },
-    {
-      "headword": "earth",
-      "forms": [
-        "earth"
-      ],
-      "match_source": "self",
-      "pos": "PROPN",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "general",
-      "grade_level": "G1",
-      "k_level": "K1",
-      "relevance": 0.0,
-      "priority": 0.5,
-      "rank": 46,
-      "count": 1
-    },
-    {
-      "headword": "slowly",
-      "forms": [
-        "slowly"
-      ],
-      "match_source": "self",
-      "pos": "ADV",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "general",
-      "grade_level": null,
-      "k_level": "K1",
-      "relevance": 0.0,
-      "priority": 0.5,
-      "rank": 47,
-      "count": 1
-    },
-    {
-      "headword": "usually",
-      "forms": [
-        "usually"
-      ],
-      "match_source": "self",
-      "pos": "ADV",
-      "band": "HIGH",
-      "frequency_count": null,
-      "subject": "general",
-      "grade_level": null,
-      "k_level": "K1",
-      "relevance": 0.0,
-      "priority": 0.5,
-      "rank": 48,
+      "relevance": 0.5489130434782609,
+      "priority": 0.4905,
+      "rank": 24,
       "count": 1
     },
     {
@@ -840,27 +431,27 @@
       "subject": "general",
       "grade_level": null,
       "k_level": null,
-      "relevance": 0.8636,
-      "priority": 0.4818,
-      "rank": 49,
+      "relevance": 0.3913043478260869,
+      "priority": 0.4755,
+      "rank": 25,
       "count": 2
     },
     {
-      "headword": "atp",
+      "headword": "combine",
       "forms": [
-        "atp"
+        "combine"
       ],
       "match_source": "self",
-      "pos": "PROPN",
-      "band": "NONE",
+      "pos": "VERB",
+      "band": "HIGH",
       "frequency_count": null,
       "subject": "general",
-      "grade_level": null,
-      "k_level": null,
-      "relevance": 0.0,
-      "priority": 0.05,
-      "rank": 50,
-      "count": 2
+      "grade_level": "G2",
+      "k_level": "K1",
+      "relevance": 0.5217391304347826,
+      "priority": 0.4701,
+      "rank": 26,
+      "count": 1
     },
     {
       "headword": "energy\u2192",
@@ -874,9 +465,349 @@
       "subject": "general",
       "grade_level": null,
       "k_level": null,
-      "relevance": 0.0,
-      "priority": 0.05,
-      "rank": 51,
+      "relevance": 0.5108695652173914,
+      "priority": 0.462,
+      "rank": 27,
+      "count": 1
+    },
+    {
+      "headword": "slowly",
+      "forms": [
+        "slowly"
+      ],
+      "match_source": "self",
+      "pos": "ADV",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "general",
+      "grade_level": null,
+      "k_level": "K1",
+      "relevance": 0.48913043478260865,
+      "priority": 0.4457,
+      "rank": 28,
+      "count": 1
+    },
+    {
+      "headword": "waste",
+      "forms": [
+        "waste"
+      ],
+      "match_source": "self",
+      "pos": "NOUN",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "general",
+      "grade_level": "G1",
+      "k_level": "K1",
+      "relevance": 0.44565217391304346,
+      "priority": 0.413,
+      "rank": 29,
+      "count": 1
+    },
+    {
+      "headword": "molecule",
+      "forms": [
+        "molecules"
+      ],
+      "match_source": "lemma",
+      "pos": "NOUN",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "stem",
+      "grade_level": "G4",
+      "k_level": "K1",
+      "relevance": 0.42391304347826086,
+      "priority": 0.3967,
+      "rank": 30,
+      "count": 1
+    },
+    {
+      "headword": "store",
+      "forms": [
+        "store"
+      ],
+      "match_source": "self",
+      "pos": "VERB",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "general",
+      "grade_level": "G1",
+      "k_level": "K1",
+      "relevance": 0.3804347826086957,
+      "priority": 0.3641,
+      "rank": 31,
+      "count": 1
+    },
+    {
+      "headword": "carbon",
+      "forms": [
+        "carbon"
+      ],
+      "match_source": "self",
+      "pos": "NOUN",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "stem",
+      "grade_level": "G7",
+      "k_level": "K1",
+      "relevance": 0.3695652173913043,
+      "priority": 0.356,
+      "rank": 32,
+      "count": 1
+    },
+    {
+      "headword": "sun",
+      "forms": [
+        "sun"
+      ],
+      "match_source": "self",
+      "pos": "NOUN",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "general",
+      "grade_level": "K",
+      "k_level": "K1",
+      "relevance": 0.3695652173913043,
+      "priority": 0.356,
+      "rank": 33,
+      "count": 1
+    },
+    {
+      "headword": "heat",
+      "forms": [
+        "heat"
+      ],
+      "match_source": "self",
+      "pos": "NOUN",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "general",
+      "grade_level": "G2",
+      "k_level": "K1",
+      "relevance": 0.358695652173913,
+      "priority": 0.3478,
+      "rank": 34,
+      "count": 1
+    },
+    {
+      "headword": "environment",
+      "forms": [
+        "environment"
+      ],
+      "match_source": "self",
+      "pos": "NOUN",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "stem",
+      "grade_level": "G1",
+      "k_level": "K1",
+      "relevance": 0.32608695652173914,
+      "priority": 0.3234,
+      "rank": 35,
+      "count": 1
+    },
+    {
+      "headword": "product",
+      "forms": [
+        "product"
+      ],
+      "match_source": "self",
+      "pos": "NOUN",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "general",
+      "grade_level": null,
+      "k_level": "K1",
+      "relevance": 0.30434782608695654,
+      "priority": 0.3071,
+      "rank": 36,
+      "count": 1
+    },
+    {
+      "headword": "earth",
+      "forms": [
+        "earth"
+      ],
+      "match_source": "self",
+      "pos": "PROPN",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "general",
+      "grade_level": "G1",
+      "k_level": "K1",
+      "relevance": 0.25,
+      "priority": 0.2663,
+      "rank": 37,
+      "count": 1
+    },
+    {
+      "headword": "usually",
+      "forms": [
+        "usually"
+      ],
+      "match_source": "self",
+      "pos": "ADV",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "general",
+      "grade_level": null,
+      "k_level": "K1",
+      "relevance": 0.18478260869565216,
+      "priority": 0.2174,
+      "rank": 38,
+      "count": 1
+    },
+    {
+      "headword": "actually",
+      "forms": [
+        "actually"
+      ],
+      "match_source": "self",
+      "pos": "ADV",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "general",
+      "grade_level": null,
+      "k_level": "K1",
+      "relevance": 0.17391304347826086,
+      "priority": 0.2092,
+      "rank": 39,
+      "count": 1
+    },
+    {
+      "headword": "step",
+      "forms": [
+        "steps"
+      ],
+      "match_source": "lemma",
+      "pos": "NOUN",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "general",
+      "grade_level": "G1",
+      "k_level": "K1",
+      "relevance": 0.17391304347826086,
+      "priority": 0.2092,
+      "rank": 40,
+      "count": 1
+    },
+    {
+      "headword": "process",
+      "forms": [
+        "process"
+      ],
+      "match_source": "self",
+      "pos": "NOUN",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "academic",
+      "grade_level": "G7",
+      "k_level": "K1",
+      "relevance": 0.13043478260869565,
+      "priority": 0.1766,
+      "rank": 41,
+      "count": 1
+    },
+    {
+      "headword": "important",
+      "forms": [
+        "important"
+      ],
+      "match_source": "self",
+      "pos": "ADJ",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "general",
+      "grade_level": null,
+      "k_level": "K1",
+      "relevance": 0.08695652173913043,
+      "priority": 0.144,
+      "rank": 42,
+      "count": 1
+    },
+    {
+      "headword": "small",
+      "forms": [
+        "small"
+      ],
+      "match_source": "self",
+      "pos": "ADJ",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "general",
+      "grade_level": "G1",
+      "k_level": "K1",
+      "relevance": 0.08695652173913043,
+      "priority": 0.144,
+      "rank": 43,
+      "count": 1
+    },
+    {
+      "headword": "life",
+      "forms": [
+        "life"
+      ],
+      "match_source": "self",
+      "pos": "NOUN",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "general",
+      "grade_level": "G1",
+      "k_level": "K1",
+      "relevance": 0.06521739130434782,
+      "priority": 0.1277,
+      "rank": 44,
+      "count": 1
+    },
+    {
+      "headword": "type",
+      "forms": [
+        "types"
+      ],
+      "match_source": "lemma",
+      "pos": "NOUN",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "general",
+      "grade_level": "G1",
+      "k_level": "K1",
+      "relevance": 0.06521739130434782,
+      "priority": 0.1277,
+      "rank": 45,
+      "count": 1
+    },
+    {
+      "headword": "water",
+      "forms": [
+        "water"
+      ],
+      "match_source": "self",
+      "pos": "NOUN",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "general",
+      "grade_level": "K",
+      "k_level": "K1",
+      "relevance": 0.043478260869565216,
+      "priority": 0.1114,
+      "rank": 46,
+      "count": 1
+    },
+    {
+      "headword": "change",
+      "forms": [
+        "changes"
+      ],
+      "match_source": "lemma",
+      "pos": "VERB",
+      "band": "HIGH",
+      "frequency_count": null,
+      "subject": "general",
+      "grade_level": "K",
+      "k_level": "K1",
+      "relevance": 0.021739130434782608,
+      "priority": 0.0951,
+      "rank": 47,
       "count": 1
     }
   ]

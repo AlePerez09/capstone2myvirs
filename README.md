@@ -483,7 +483,7 @@ reminder to delete its `@pytest.mark.xfail` line.
 
 We used Claude (Anthropic) for debugging assistance, mainly to help identify issues, understand failing tests, and troubleshoot problems in the code. It also provided suggestions when we encountered issues during development.
 
-Every code change went through a pull request reviewed by a teammate. Separately, the 172 automated tests were used to check the code.
+Every code change went through a pull request reviewed by a teammate. Separately, the 180 automated tests were used to check the code.
 
 Every number in our reports comes from running the code. Licences in our provenance list were checked against each package's own metadata, not taken from the AI.
 

@@ -14,6 +14,17 @@ not show the combined ranking beating frequency alone.
 **New here? [walkthrough.md](walkthrough.md)** follows one text through every
 step, from PDF to Team B's JSON, with real commands and output.
 
+**Results at a glance: [RESULTS_SUMMARY.md](RESULTS_SUMMARY.md)** gathers every
+evaluation in one place, with charts and before/after examples.
+
+**Default ranking (Sprint 5):** subject-aware ranking, the only setting that
+passed a test written down in advance on textbooks it was never tuned on.
+The Sprint 4 setting is still available with `--sprint4`. See
+[ranking_default_decision.md](ranking_default_decision.md).
+
+**Textbook text in this repo is from CK-12 Foundation (CC BY-NC-SA 3.0).**
+Credits and licenses are in [NOTICE.md](NOTICE.md).
+
 ## Setup (one step)
 
 Needs Python 3.10 to 3.13 ([python.org](https://www.python.org/downloads/);
@@ -26,7 +37,7 @@ on Windows, tick "Add python.exe to PATH"). From the repo folder run:
 
 It creates a virtual environment in `.venv`, installs everything in
 `requirements.txt` (spaCy's English model included), and runs the tests.
-It should end with `172 passed`. Then activate the environment each time
+It should end with `180 passed`. Then activate the environment each time
 you open a new terminal:
 
 ```bash
@@ -254,7 +265,21 @@ python3 pipeline.py --text-file data/biology.txt --out data/biology.json
 ## Combined ranking and the Team B format
 
 `priority_ranking.py` turns the pipeline's output into one ranked list,
-following Isa's integration layer design (first version by Fernando):
+following Isa's integration layer design (first version by Fernando).
+
+**Default (Sprint 5): subject-aware.** The text is labeled math or science
+from its share of digits and math symbols, then:
+
+```
+science: priority = 0.25 × count percentile + 0.75 × average(keyness vs everyday English, keyness vs other textbooks)
+math:    priority = 0.25 × count percentile + 0.75 × keyness vs other textbooks
+```
+
+Generic textbook verbs (include, use, find...) are left out and number words
+are kept. Details and results are under "Ranking options" below.
+
+**Sprint 4 official setting (`--sprint4`)**, the one our Sprint 4
+evaluation tested:
 
 ```
 priority = 0.5 × band score + 0.5 × relevance
@@ -269,16 +294,22 @@ priority = 0.5 × band score + 0.5 × relevance
   by how often the word appears.
 
 ```bash
-python3 priority_ranking.py --text-file data/biology.txt --top 25
-python3 priority_ranking.py --text-file data/biology.txt --frequency-only
+python3 priority_ranking.py --text-file data/biology.txt --top 25             # default: subject-aware
+python3 priority_ranking.py --text-file data/biology.txt --top 25 --sprint4   # Sprint 4 setting
+python3 priority_ranking.py --text-file data/biology.txt --frequency-only     # the baseline
 ```
+
+In code, `rank_text(text)` uses the default (`DEFAULT_RANKING`), and
+`rank_text(text, **SPRINT4)` the Sprint 4 setting. Passing any options to
+`rank_text()` starts from the Sprint 4 parameters, as before. `rank_records()`
+keeps the Sprint 4 parameters as its argument defaults so the evaluation
+scripts reproduce the reported numbers exactly.
 
 ### Ranking options
 
-Sprint 5 added these options to `priority_ranking.py`. **All are off by
-default**, so the command above still gives the official Sprint 4 ranking
-(0.5 × band + 0.5 × relevance). Each works on the command line and as an
-argument to `rank_text()` / `rank_records()`.
+Sprint 5 added these options to `priority_ranking.py`. `--subject-aware` is
+now the default; the others are off unless you pass them. Each works on the
+command line and as an argument to `rank_text()` / `rank_records()`.
 
 Scores are MAP (mean average precision against the CK-12 vocabulary lists,
 higher is better) next to the official **frequency-only** baseline on the
@@ -308,8 +339,10 @@ Things to know before relying on these:
 - `--subject-aware` was the third relevance idea tried. The first two
   (`--relevance keyness`, and a version tested in
   [KEYNESS2_RESULTS.md](evaluation/KEYNESS2_RESULTS.md)) failed on math books.
-- Which option becomes the default is a team decision, recorded in
+- The default was a team decision, recorded in
   [ranking_default_decision.md](ranking_default_decision.md).
+- `--frequency-only` on its own is still the Sprint 4 baseline (VIRS band
+  alone), so comparisons stay the same.
 
 `contract.py` wraps that ranking in the contract v1 JSON from the design
 doc and checks every response against `schema/contract_v1.schema.json`
@@ -322,7 +355,10 @@ python3 contract.py --text-file data/biology.txt --text-id ck12-biology \
 ```
 
 Sample outputs for Team B are in `data/contract/`: the whole Biology book
-and a short photosynthesis passage.
+and a short photosynthesis passage (its text is
+`data/samples/photosynthesis-intro.txt`). Both use the subject-aware default;
+add `--sprint4` to get the old ranking. The format did not change, only the
+order of the words.
 
 Two changes from the design doc's proposal: `match_source` uses
 `family_list`, `derived`, `lemma`, or `self`, and each word has an optional
@@ -423,7 +459,8 @@ It takes about 20 seconds. Each file also runs on its own, e.g.
 |---|---|
 | `test_pipeline.py` | Ligatures, hyphenation, layout numbers, spelled-out numbers, chunking long text, TextRank, percentiles, word families, stop words, and the three relevance options |
 | `test_priority_ranking.py` | Band scores, the grade bonus, the priority formula, tie-breaking, what's left out, and that the word list only has values the schema accepts |
-| `test_contract.py` | Every response is valid, the code and schema agree on fields, the schema rejects broken responses, the samples in `data/contract/` stay valid, and the command line works |
+| `test_ranking_options.py` | Count scoring, the verb and number filters, keyness, subject-aware relevance, the default ranking and the `--sprint4` preset |
+| `test_contract.py` | Every response is valid, the code and schema agree on fields, the schema rejects broken responses, the default and Sprint 4 rankings, the samples in `data/contract/` stay valid, and the command line works |
 | `test_word_lists.py` | Loading Eric's Excel files (mock files) and the VIRS CSV |
 
 Some settings are pinned on purpose: Cariello's TextRank settings (window
@@ -449,3 +486,10 @@ We used Claude (Anthropic) for debugging assistance, mainly to help identify iss
 Every code change went through a pull request reviewed by a teammate. Separately, the 172 automated tests were used to check the code.
 
 Every number in our reports comes from running the code. Licences in our provenance list were checked against each package's own metadata, not taken from the AI.
+
+## Credits
+
+Textbook text: CK-12 Foundation, CC BY-NC-SA 3.0
+(<http://www.ck12.org/saythanks>). Word list: the previous MyVIRS team and
+Professor Dwyer's research group. TextRank and pre-processing: adapted from
+Beatriz Cariello's dissertation. Full list with licenses: [NOTICE.md](NOTICE.md).

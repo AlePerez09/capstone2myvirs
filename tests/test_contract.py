@@ -163,10 +163,30 @@ def test_frequency_only_has_no_relevance():
 
 
 def test_text_grade_gives_the_grade_bonus():
-    words = {w["headword"]: w for w in build(text_grade="G5")["words"]}
-    plain = {w["headword"]: w for w in valid_response()["words"]}
+    """The grade bonus is part of the band score, so it shows in the Sprint 4
+    ranking (the subject-aware default doesn't use the band)."""
+    import priority_ranking
+    words = {w["headword"]: w for w in build(text_grade="G5", ranking=priority_ranking.SPRINT4)["words"]}
+    plain = {w["headword"]: w for w in build(ranking=priority_ranking.SPRINT4)["words"]}
     assert words["water"]["priority"] > plain["water"]["priority"]      # grade K
     assert words["glucose"]["priority"] == plain["glucose"]["priority"]  # grade G9
+
+
+def test_default_ranking_is_subject_aware():
+    """contract.py passes the text through, so subject-aware can run."""
+    import pipeline
+    import priority_ranking
+    expected = priority_ranking.rank_records(pipeline.analyze_text(PASSAGE), LEXICON,
+                                             text=PASSAGE, **priority_ranking.SUBJECT_AWARE)
+    assert [w["headword"] for w in valid_response()["words"]] == [r["headword"] for r in expected]
+
+
+def test_sprint4_ranking_can_still_be_requested():
+    import priority_ranking
+    response = build(ranking=priority_ranking.SPRINT4)
+    contract.validate(response)
+    first = response["words"][0]
+    assert first["priority"] == pytest.approx(0.5 * 1.0 + 0.5 * first["relevance"])  # cell, HIGH
 
 
 # ---------- Edge cases ----------

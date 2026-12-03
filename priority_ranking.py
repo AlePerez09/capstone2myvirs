@@ -24,8 +24,14 @@ For each word family in a text:
   band_score, capped at 1.0.
 - Ties break by how often the family appears in the text.
 
-Sprint 5 options (all off by default, so the Sprint 4 official setting
-above is unchanged):
+Default ranking (Sprint 5, see ranking_default_decision.md): rank_text(),
+the command line and contract.py now use SUBJECT_AWARE (below) unless told
+otherwise. rank_records() itself keeps the Sprint 4 parameters as its
+argument defaults, so the evaluation scripts reproduce exactly. To get the
+Sprint 4 official ranking from rank_text() or the command line, use SPRINT4
+(--sprint4).
+
+Sprint 5 options (rank_records() arguments, all off unless passed):
 - score_by="count": the frequency part is the family's count within this
   text, as a percentile among the words kept (0 = rarest, 1 = most
   repeated), instead of its VIRS band. The Sprint 4 evaluation found the
@@ -64,6 +70,7 @@ word_categories.json (an incomplete ~2,300-word piece of that list).
 Run:
     python3 priority_ranking.py "your passage here"
     python3 priority_ranking.py --text-file data/biology.txt --top 25
+    python3 priority_ranking.py --text-file data/biology.txt --sprint4
     python3 priority_ranking.py --text-file data/biology.txt --frequency-only
 """
 
@@ -86,7 +93,8 @@ EXTRA_GENERIC_VERBS = {"produce", "occur", "represent", "need", "help", "cause",
 # checked on Trigonometry). Number words are NOT dropped here; pass
 # drop_numbers=True separately if the team decides to.
 RECOMMENDED = {"score_by": "count", "frequency_weight": 0.75,
-               "relevance_weight": 0.25, "drop_generic_verbs": True}
+               "relevance_weight": 0.25, "drop_generic_verbs": True,
+               "relevance": "textrank"}
 
 # Subject-aware relevance, chosen on five CK-12 books and confirmed on two
 # fresh ones (evaluation/KEYNESS3_RESULTS.md). Number words are KEPT (they
@@ -94,6 +102,19 @@ RECOMMENDED = {"score_by": "count", "frequency_weight": 0.75,
 # drop_numbers=True to leave them out, as in the original test.
 SUBJECT_AWARE = {"score_by": "count", "frequency_weight": 0.25, "relevance_weight": 0.75,
                  "drop_generic_verbs": True, "drop_numbers": False, "relevance": "subject"}
+
+# The Sprint 4 official setting (0.5 x VIRS band + 0.5 x TextRank), the one
+# evaluation_criterion.md fixed and evaluation/RESULTS.md reports. These are
+# rank_records()' own defaults; the dict is spelled out so rank_text(**SPRINT4)
+# and --sprint4 select it explicitly.
+SPRINT4 = {"score_by": "band", "frequency_weight": FREQUENCY_WEIGHT,
+           "relevance_weight": RELEVANCE_WEIGHT, "relevance": "textrank"}
+
+# What rank_text(), the command line and contract.py use when no setting is
+# given. Proposed in ranking_default_decision.md; change this one line if the
+# team picks a different default.
+DEFAULT_RANKING = SUBJECT_AWARE
+
 MATH_CHARS = set("0123456789=+\u2212\u00d7\u00f7^\u221a\u03c0\u03b8\u2211\u222b\u00b0<>\u2264\u2265\u00b1/")
 MATH_THRESHOLD = 0.0374  # set on the seen books, see KEYNESS3_RESULTS.md
 REFERENCE_PILE = Path(__file__).parent / "data" / "reference_pile.json.gz"
@@ -333,14 +354,28 @@ def rank_records(records, lexicon, frequency_only=False, text_grade=None,
     return ranked
 
 
+def resolve_options(options, frequency_only=False):
+    """The rank_records() options to use. No options given means the default
+    ranking (DEFAULT_RANKING); options given are used as they are, on top of
+    rank_records()' Sprint 4 defaults. The frequency-only baseline stays the
+    Sprint 4 one (VIRS band alone) unless options say otherwise."""
+    if options:
+        return dict(options)
+    if frequency_only:
+        return dict(SPRINT4)
+    return dict(DEFAULT_RANKING)
+
+
 def rank_text(text, lexicon=None, frequency_only=False, text_grade=None, **options):
-    """Raw text in, ranked word families out. options go to rank_records()
-    (score_by, drop_numbers, drop_generic_verbs, the weights); for example
-    rank_text(text, **RECOMMENDED)."""
+    """Raw text in, ranked word families out. With no options this uses
+    DEFAULT_RANKING (subject-aware). Options go to rank_records() (score_by,
+    drop_numbers, drop_generic_verbs, the weights, relevance); for example
+    rank_text(text, **SPRINT4) or rank_text(text, **RECOMMENDED)."""
     import pipeline
 
     lexicon = lexicon if lexicon is not None else load_default_lexicon()
     records = pipeline.analyze_text(text)
+    options = resolve_options(options, frequency_only)
     if options.get("relevance") == "subject":
         options.setdefault("text", text)
     return rank_records(records, lexicon, frequency_only, text_grade, **options)
@@ -355,7 +390,7 @@ def main():
                         help="ignore relevance (the frequency-only baseline)")
     parser.add_argument("--grade", help="text grade for the grade bonus, e.g. G7")
     parser.add_argument("--score-by", choices=["band", "count"], default=None,
-                        help="frequency part: VIRS band (default) or count within the text")
+                        help="frequency part: VIRS band or count within the text")
     parser.add_argument("--drop-numbers", action="store_true",
                         help="leave out spelled-out number words (one, two, forty...)")
     parser.add_argument("--drop-generic-verbs", action="store_true",
@@ -363,19 +398,26 @@ def main():
     parser.add_argument("--frequency-weight", type=float, default=None)
     parser.add_argument("--relevance-weight", type=float, default=None)
     parser.add_argument("--subject-aware", action="store_true",
-                        help="subject-aware relevance (SUBJECT_AWARE), the setting that passed the "
-                             "third relevance test; keeps number words unless --drop-numbers")
+                        help="subject-aware relevance (SUBJECT_AWARE, the default), the setting that "
+                             "passed the third relevance test; keeps number words unless --drop-numbers")
+    parser.add_argument("--sprint4", action="store_true",
+                        help="the Sprint 4 official setting: 0.5 x VIRS band + 0.5 x TextRank")
     parser.add_argument("--relevance", choices=["textrank", "keyness", "subject"], default=None,
-                        help="relevance score: TextRank (default) or keyness vs everyday English")
+                        help="relevance score: TextRank, keyness vs everyday English, or subject-aware")
     parser.add_argument("--keyness-formula", choices=["tf_rarity", "log_ratio"], default=None)
     parser.add_argument("--recommended", action="store_true",
                         help="Sprint 4 tuned setting: 0.75 x count + 0.25 x relevance, "
                              "generic verbs dropped (numbers kept unless --drop-numbers)")
     args = parser.parse_args()
 
-    options = dict(RECOMMENDED) if args.recommended else {}
-    if args.subject_aware:
+    if args.sprint4:
+        options = dict(SPRINT4)
+    elif args.recommended:
+        options = dict(RECOMMENDED)
+    elif args.subject_aware or not args.frequency_only:
         options = dict(SUBJECT_AWARE)
+    else:
+        options = dict(SPRINT4)  # --frequency-only alone: the official baseline
     if args.score_by:
         options["score_by"] = args.score_by
     if args.drop_numbers:
@@ -404,6 +446,8 @@ def main():
                        **options)
     mode = "frequency only" if args.frequency_only else "frequency + relevance"
     mode += ", count in text" if options.get("score_by") == "count" else ", VIRS band"
+    if not args.frequency_only and options.get("relevance") == "subject":
+        mode += f", subject-aware ({'math' if is_math(text) else 'science'} text)"
     print(f"Ranked {len(ranked)} word families ({mode})\n")
     print(f"{'rank':>4}  {'headword':<16}{'band':<6}{'relevance':>10}{'priority':>10}{'count':>8}")
     for r in ranked[: args.top]:

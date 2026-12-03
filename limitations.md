@@ -22,6 +22,13 @@ evaluation (`evaluation_report.md`, `evaluation/RESULTS.md`).
   turned off.
   *Affects:* the relevance part (TextRank) has not been shown to add value
   on its own.
+- **One relevance idea did pass, but on limited evidence.** Subject-aware
+  relevance (now the default) beat frequency alone and counting alone on
+  two fresh CK-12 books, in a test written down before scoring. It was the
+  third idea tried (the first two failed on math books), and it has been
+  tested only on CK-12 books against CK-12 vocabulary lists.
+  *Affects:* we can say it picks CK-12 glossary terms better; we can't yet
+  say it works for other publishers or helps learners more.
 
 ## 2. How we measured has its own limits
 
@@ -34,7 +41,8 @@ evaluation (`evaluation_report.md`, `evaluation/RESULTS.md`).
 - **Only the first word of multiword terms is checked** ("nitrogen" from
   "nitrogen cycle"), which gives odd keys like *include* from
   "included angle."
-- **Two CK-12 books only,** and Trigonometry has just 22 lessons.
+- **CK-12 books only.** The Sprint 4 evaluation used two (Trigonometry has
+  just 22 lessons); the relevance tests added five more.
 
 *Affects:* our results say how well the system matches CK-12's glossary
 terms, not whether it helps people learn.
@@ -66,12 +74,15 @@ different publisher may fail or give noisy results.
 - **No phrases.** Entries like "in spite of" or "law of sines" are split
   into single words.
 - **Names can slip through** as ordinary nouns (people, places, brands).
-- **Number words hurt the score.** At the Product Owner's request,
-  numbers are spelled out and kept ("forty-five," "hundred"). They're
-  common and well connected, so they crowd the top of the list. They stay
-  on by default until the team and Product Owner decide otherwise.
-- **Generic textbook verbs rank too high** (*include, find, produce,
-  occur*). An optional filter removes some, not all.
+- **Number words lower the score.** At the Product Owner's request,
+  numbers are spelled out and kept ("forty-five," "hundred"). The default
+  ranking keeps them; `--drop-numbers` removes them and scores higher,
+  partly because CK-12 vocabulary lists never contain number words.
+- **Generic textbook verbs** (*include, find, produce, occur*) are dropped
+  by the default ranking's filter, which covers the common ones, not all.
+- **Image credit lines aren't stripped.** CK-12 credit lines such as
+  "GNU-FDL 1.2" leave "fdl" in the text, and it ranks high in whole-book
+  runs.
 - **Each word gets one part of speech**, its most common one in the text,
   so *use* as a noun and as a verb are treated alike.
 - **No known open bugs.** The two found in Sprint 4 (a one-word passage
@@ -105,10 +116,12 @@ accurate as this list.
 - **Relevance is measured within one text at a time.** A word's score
   depends on that passage alone, so short passages give less reliable
   scores than whole chapters.
-- **The better-performing options aren't the default yet.** In-lesson
-  counting, keyness, and subject-aware relevance are still in an open pull
-  request, and the team hasn't agreed with the Product Owner on a new
-  default.
+- **The default changed late.** Subject-aware ranking became the default
+  in Sprint 5. Team B's sample files were regenerated, but the Product
+  Owner hasn't reviewed rankings from it. `--sprint4` keeps the old one.
+- **Keyness needs extra data:** the wordfreq package and a 400 KB pile of
+  other CK-12 textbook text (`data/reference_pile.json.gz`). Words wordfreq
+  doesn't know get no keyness.
 
 ## 7. Running and using it
 

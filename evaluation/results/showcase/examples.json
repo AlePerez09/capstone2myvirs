@@ -1,0 +1,302 @@
+{
+  "earth_science": {
+    "title": "Earth Science (middle school)",
+    "median_lesson": {
+      "id": "earth-81",
+      "first_line": "Introduction",
+      "gold": [
+        "binary",
+        "black",
+        "main",
+        "neutron",
+        "red",
+        "star",
+        "supernova"
+      ],
+      "top10": {
+        "frequency_only": [
+          "sun",
+          "fuse",
+          "red",
+          "color",
+          "like",
+          "temperature",
+          "two",
+          "white",
+          "thousand",
+          "atom"
+        ],
+        "sprint4": [
+          "fuse",
+          "two",
+          "light",
+          "use",
+          "atom",
+          "red",
+          "look",
+          "time",
+          "white",
+          "color"
+        ],
+        "counting": [
+          "star",
+          "sun",
+          "fuse",
+          "red",
+          "color",
+          "hundred",
+          "like",
+          "temperature",
+          "two",
+          "white"
+        ],
+        "subject_aware": [
+          "fuse",
+          "star",
+          "nebula",
+          "supernova",
+          "constellation",
+          "dwarf",
+          "helium",
+          "orion",
+          "supergiant",
+          "sun"
+        ]
+      },
+      "ap": {
+        "frequency_only": 0.1128,
+        "sprint4": 0.0659,
+        "counting": 0.3107,
+        "subject_aware": 0.2475
+      },
+      "hits10": {
+        "frequency_only": 1,
+        "sprint4": 1,
+        "counting": 2,
+        "subject_aware": 2
+      },
+      "math_text": false
+    },
+    "worst_lesson": {
+      "id": "earth-66",
+      "first_line": "Introduction",
+      "gold": [
+        "water"
+      ],
+      "top10": {
+        "frequency_only": [
+          "water",
+          "use",
+          "pollute",
+          "save",
+          "supply",
+          "treat",
+          "gallon",
+          "waste",
+          "clean",
+          "home"
+        ],
+        "sprint4": [
+          "water",
+          "pollute",
+          "use",
+          "save",
+          "plant",
+          "oil",
+          "waste",
+          "gallon",
+          "shower",
+          "treat"
+        ],
+        "counting": [
+          "water",
+          "pollute",
+          "save",
+          "supply",
+          "treat",
+          "gallon",
+          "drip",
+          "waste",
+          "clean",
+          "home"
+        ],
+        "subject_aware": [
+          "drip",
+          "pollute",
+          "irrigation",
+          "gallon",
+          "rationing",
+          "water",
+          "cuyahoga",
+          "shower",
+          "supply",
+          "save"
+        ]
+      },
+      "ap": {
+        "frequency_only": 1.0,
+        "sprint4": 1.0,
+        "counting": 1.0,
+        "subject_aware": 0.1667
+      },
+      "hits10": {
+        "frequency_only": 1,
+        "sprint4": 1,
+        "counting": 1,
+        "subject_aware": 1
+      },
+      "math_text": false
+    }
+  },
+  "prob_stats": {
+    "title": "Advanced Probability & Statistics",
+    "median_lesson": {
+      "id": "prob_stats-41",
+      "first_line": "In a previous Concept, we learned about the concept of correlation, which we deﬁ",
+      "gold": [
+        "least",
+        "linear",
+        "outlier",
+        "predict",
+        "regression",
+        "residual",
+        "test",
+        "transform"
+      ],
+      "top10": {
+        "frequency_only": [
+          "point",
+          "two",
+          "one",
+          "three",
+          "thousand",
+          "five",
+          "four",
+          "nine",
+          "regression",
+          "line"
+        ],
+        "sprint4": [
+          "regression",
+          "point",
+          "two",
+          "line",
+          "one",
+          "value",
+          "data",
+          "linear",
+          "predict",
+          "outlier"
+        ],
+        "counting": [
+          "hundred",
+          "point",
+          "two",
+          "one",
+          "three",
+          "thousand",
+          "five",
+          "four",
+          "nine",
+          "regression"
+        ],
+        "subject_aware": [
+          "hundred",
+          "thousand",
+          "five",
+          "regression",
+          "nine",
+          "residual",
+          "gpa",
+          "score",
+          "zero",
+          "sixty"
+        ]
+      },
+      "ap": {
+        "frequency_only": 0.0853,
+        "sprint4": 0.2813,
+        "counting": 0.1088,
+        "subject_aware": 0.1513
+      },
+      "hits10": {
+        "frequency_only": 1,
+        "sprint4": 4,
+        "counting": 1,
+        "subject_aware": 2
+      },
+      "math_text": true
+    },
+    "worst_lesson": {
+      "id": "prob_stats-10",
+      "first_line": "The huge population growth in the western United States in recent years, along w",
+      "gold": [
+        "box",
+        "five"
+      ],
+      "top10": {
+        "frequency_only": [
+          "data",
+          "plot",
+          "box",
+          "five",
+          "whisker",
+          "nine",
+          "reservoir",
+          "fifty",
+          "number",
+          "section"
+        ],
+        "sprint4": [
+          "data",
+          "plot",
+          "median",
+          "box",
+          "reservoir",
+          "spread",
+          "water",
+          "whisker",
+          "number",
+          "five"
+        ],
+        "counting": [
+          "data",
+          "plot",
+          "box",
+          "five",
+          "whisker",
+          "nine",
+          "reservoir",
+          "fifty",
+          "number",
+          "section"
+        ],
+        "subject_aware": [
+          "whisker",
+          "reservoir",
+          "fifty",
+          "plot",
+          "ninety",
+          "median",
+          "eighty",
+          "arizona",
+          "data",
+          "box"
+        ]
+      },
+      "ap": {
+        "frequency_only": 0.4167,
+        "sprint4": 0.225,
+        "counting": 0.4167,
+        "subject_aware": 0.1
+      },
+      "hits10": {
+        "frequency_only": 2,
+        "sprint4": 2,
+        "counting": 2,
+        "subject_aware": 1
+      },
+      "math_text": false
+    }
+  }
+}
